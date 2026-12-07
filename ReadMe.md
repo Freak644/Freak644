@@ -72,7 +72,7 @@ class TheCodingFreak:
 
 | repo | merged contribution |
 | :--- | :--- |
-| *(add your merged PRs here)* |
+| *()* |
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
