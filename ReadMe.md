@@ -9,9 +9,6 @@
 <br/>
 
 <a href="https://github.com/freak644"><img src="https://img.shields.io/github/followers/freak644?label=Follow&style=for-the-badge&color=7aa2f7&labelColor=1a1b26&logo=github&logoColor=white" alt="Follow on GitHub" /></a>
-<a href="https://your-portfolio-url.vercel.app"><img src="https://img.shields.io/badge/portfolio-1a1b26?style=for-the-badge&logo=googlechrome&logoColor=7dcfff" alt="Portfolio" /></a>
-<a href="https://linkedin.com/in/your-profile"><img src="https://img.shields.io/badge/linkedin-1a1b26?style=for-the-badge&logo=linkedin&logoColor=7aa2f7" alt="LinkedIn" /></a>
-<a href="mailto:your.email@example.com"><img src="https://img.shields.io/badge/email-1a1b26?style=for-the-badge&logo=gmail&logoColor=bb9af7" alt="Email" /></a>
 
 </div>
 
