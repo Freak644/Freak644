@@ -24,7 +24,7 @@ jobs:
       - name: Generate stats
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_USERNAME: freak644
+          GITHUB_USERNAME: gabimaru644
         run: |
           python3 scripts/generate_stats.py
 

@@ -66,7 +66,7 @@ def fetch_pr_state(token: str, pr: PR) -> str:
         headers={
             "Accept": "application/vnd.github+json",
             "Authorization": f"Bearer {token}",
-            "User-Agent": "freak644-profile-check",
+            "User-Agent": "gabimaru644-profile-check",
         },
     )
     try:

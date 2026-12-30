@@ -13,7 +13,7 @@ from collections import defaultdict
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
-USERNAME = os.environ.get("GITHUB_USERNAME", "freak644")
+USERNAME = os.environ.get("GITHUB_USERNAME", "gabimaru644")
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 

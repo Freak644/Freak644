@@ -20,7 +20,7 @@
   <rect x="1" y="1" width="858" height="248" rx="14" fill="#1a1b26" stroke="url(#glow)" stroke-width="2"/>
   <path d="M15 1h830a14 14 0 0 1 14 14v23H1V15A14 14 0 0 1 15 1z" fill="#16161e"/>
   <circle cx="26" cy="20" r="6.5" fill="#f7768e"/><circle cx="48" cy="20" r="6.5" fill="#e0af68"/><circle cx="70" cy="20" r="6.5" fill="#9ece6a"/>
-  <text x="430" y="25" text-anchor="middle" class="t m" font-size="13">freak644@github: ~</text>
+  <text x="430" y="25" text-anchor="middle" class="t m" font-size="13">gabimaru644@github: ~</text>
 
   <g clip-path="url(#l1)"><text x="28" y="82" class="t"><tspan class="p">➜</tspan> <tspan class="c">~</tspan> <tspan class="w">whoami</tspan></text></g>
   <g clip-path="url(#l2)"><text x="28" y="120" class="t h">TheCoding Freak <tspan class="w" font-weight="400" font-size="18">— Learning DSA in Java </tspan><tspan class="o" font-size="18">🚀</tspan></text></g>
