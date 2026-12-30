@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="Terminal: whoami — TheCoding Freak" />
+<img src="assets/header.svg" width="100%" alt="Terminal: whoami — Mohit Hooda" />
 
 <a href="https://github.com/gabimaru644">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=2800&pause=900&color=7AA2F7&center=true&vCenter=true&width=640&lines=Learning+Data+Structures+%26+Algorithms+with+Java;Building+Social+media+developer+platform+with+Node.js+%28Express%29+and+Python+%28FastAPI%29;Real-time+backend+systems%2C+WebSockets+%26+telemetry;Codecove%2C+Biloti-Desktop-pet%2C+Glassy_DashBoard" alt="Typing SVG" />
