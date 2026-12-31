@@ -63,8 +63,6 @@ class TheCodingFreak:
 | 🧠 | **[Biloti-Desktop-pet](https://github.com/gabimaru644/Biloti-Desktop-pet)** | Cute desktop pet application | [![Stars](https://img.shields.io/github/stars/gabimaru644/Biloti-Desktop-pet?style=flat-square&color=7aa2f7&labelColor=1a1b26)](https://github.com/gabimaru644/Biloti-Desktop-pet) | `Python` `PyQt` |
 | 💿 | **[Glassy_DashBoard](https://github.com/gabimaru644/Glassy_DashBoard)** | Glassmorphism dashboard UI | [![Stars](https://img.shields.io/github/stars/gabimaru644/Glassy_DashBoard?style=flat-square&color=7aa2f7&labelColor=1a1b26)](https://github.com/gabimaru644/Glassy_DashBoard) | `React` `Tailwind` |
 
-| | project | what it does | stars | built with |
-| :-: | :--- | :--- | :-: | :--- |
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
