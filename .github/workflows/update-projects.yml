@@ -1,0 +1,121 @@
+name: Update profile projects
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/update-projects.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-projects
+  cancel-in-progress: false
+
+jobs:
+  projects:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Refresh the projects table
+        env:
+          OWNER: ${{ github.repository_owner }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat > "$RUNNER_TEMP/projects.py" <<'PY'
+          import os, re, json, subprocess, string
+          from pathlib import Path
+
+          owner = os.environ["OWNER"]
+          # Optional overrides for icon, description and tools, keyed by lowercase name.
+          custom = {
+              "codecove": ("🚆", "Personal code snippets and notes repository", "JavaScript Python"),
+              "biloti-desktop-pet": ("🧠", "Cute desktop pet application", "Python PyQt"),
+              "glassy_dashboard": ("💿", "Glassmorphism dashboard UI", "React Tailwind"),
+          }
+          hidden = {owner.lower(), ".github"}
+          icons = {"Rust": "🦀", "Python": "🐍", "JavaScript": "⚡", "TypeScript": "🔷",
+                   "Java": "☕", "HTML": "🌐", "Shell": "💻", "Kotlin": "📱"}
+
+          def cell(value):
+              # Escape Markdown, HTML and pipes in API text.
+              return "".join(f"&#{ord(c)};" if c in string.punctuation else c
+                             for c in " ".join(value.split()))
+
+          def row(repo):
+              name = repo["name"]
+              lang = repo.get("language")
+              icon, desc, stack = custom.get(name.lower(), (
+                  icons.get(lang, "📦"), repo.get("description") or "—", None))
+              tools = stack.split() if stack else ([lang] if lang else [])
+              tech = " ".join(f"`{tool}`" for tool in tools) or "—"
+              url = f"https://github.com/{owner}/{name}"
+              badge = (f"https://img.shields.io/github/stars/{owner}/{name}"
+                       "?style=flat-square&color=7aa2f7&labelColor=1a1b26")
+              return (f"| {icon} | **[{name}]({url})** | {cell(desc)} | "
+                      f"[![Stars]({badge})]({url}) | {tech} |")
+
+          def update(repos):
+              files = [p for p in Path(".").iterdir() if p.name.lower() == "readme.md"
+                       and p.is_file() and not p.is_symlink()]
+              if len(files) != 1:
+                  raise SystemExit("Expected exactly one root README.md (any capitalization).")
+              path, = files
+              data = path.read_bytes().decode()
+              lines = data.splitlines(keepends=True)
+              headings = [i for i,s in enumerate(lines) if s.strip() == "## `$ git log --projects`"]
+              if len(headings) != 1:
+                  raise SystemExit("Expected one projects heading. README left untouched.")
+              start = headings[0] + 1
+              while start < len(lines) and not lines[start].strip():
+                  start += 1
+              if (start+1 >= len(lines) or
+                  [c.strip().lower() for c in lines[start].strip().strip("|").split("|")] !=
+                  ["", "project", "what it does", "stars", "built with"] or
+                  not re.fullmatch(r"[| :\-]+", lines[start+1].strip())):
+                  raise SystemExit("Unexpected table header. README left untouched.")
+              start += 2
+              end = start
+              while end < len(lines) and lines[end].lstrip().startswith("|"):
+                  end += 1
+              projects = [r for r in repos if not r["fork"] and not r["private"]
+                          and r["owner"]["login"].lower() == owner.lower()
+                          and r["name"].lower() not in hidden]
+              if not projects:
+                  raise SystemExit("No eligible projects. README left untouched.")
+              projects.sort(key=lambda r: (r["created_at"], r["name"]), reverse=True)
+              nl = "\r\n" if "\r\n" in data else "\n"
+              lines[start:end] = [row(r)+nl for r in projects]
+              path.write_bytes("".join(lines).encode())
+              print(path.name)
+
+          if __name__ == "__main__":
+              pages = json.loads(subprocess.check_output([
+                  "gh", "api", "--paginate", "--slurp",
+                  f"users/{owner}/repos?type=owner&per_page=100"]))
+              update([repo for page in pages for repo in page])
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            file=$(python3 "$RUNNER_TEMP/projects.py")
+            git add -- "$file"
+            if git diff --cached --quiet; then
+              echo "Projects already up to date."
+              exit 0
+            fi
+            git commit -m "Refresh profile projects"
+            if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
+            # Retry on the latest remote commit in this disposable runner only.
+            git fetch origin "$BRANCH"
+            git switch --detach FETCH_HEAD
+          done
+          exit 1
