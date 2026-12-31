@@ -59,9 +59,11 @@ class TheCodingFreak:
 
 | | project | what it does | stars | built with |
 | :-: | :--- | :--- | :-: | :--- |
-| 🚆 | **[codecove](https://github.com/gabimaru644/codecove)** | Personal code snippets and notes repository | [![Stars](https://img.shields.io/github/stars/gabimaru644/codecove?style=flat-square&color=7aa2f7&labelColor=1a1b26)](https://github.com/gabimaru644/codecove) | `JavaScript` `Python` |
+| 🦀 | **[LATILUME](https://github.com/gabimaru644/LATILUME)** | 🌐 Reveal the power you already own&#46; Latilume transforms your computers and smartphones into a unified&#44; self&#45;hosted ecosystem for distributed computing&#44; private servers&#44; file sharing&#44; remote control and synchronized media&#46; ⚡ | [![Stars](https://img.shields.io/github/stars/gabimaru644/LATILUME?style=flat-square&color=7aa2f7&labelColor=1a1b26)](https://github.com/gabimaru644/LATILUME) | `Rust` |
+| 🦀 | **[NetDoctor](https://github.com/gabimaru644/NetDoctor)** | Privacy&#45;first&#44; cross&#45;platform network diagnostics and recovery toolkit&#46; Built with Rust&#44; Tauri&#44; React and Kotlin&#46; Supports Linux&#44; Windows&#44; macOS and Android with CLI&#44; TUI&#44; desktop GUI and native mobile interfaces&#46; | [![Stars](https://img.shields.io/github/stars/gabimaru644/NetDoctor?style=flat-square&color=7aa2f7&labelColor=1a1b26)](https://github.com/gabimaru644/NetDoctor) | `Rust` |
 | 🧠 | **[Biloti-Desktop-pet](https://github.com/gabimaru644/Biloti-Desktop-pet)** | Cute desktop pet application | [![Stars](https://img.shields.io/github/stars/gabimaru644/Biloti-Desktop-pet?style=flat-square&color=7aa2f7&labelColor=1a1b26)](https://github.com/gabimaru644/Biloti-Desktop-pet) | `Python` `PyQt` |
 | 💿 | **[Glassy_DashBoard](https://github.com/gabimaru644/Glassy_DashBoard)** | Glassmorphism dashboard UI | [![Stars](https://img.shields.io/github/stars/gabimaru644/Glassy_DashBoard?style=flat-square&color=7aa2f7&labelColor=1a1b26)](https://github.com/gabimaru644/Glassy_DashBoard) | `React` `Tailwind` |
+| 🚆 | **[codecove](https://github.com/gabimaru644/codecove)** | Personal code snippets and notes repository | [![Stars](https://img.shields.io/github/stars/gabimaru644/codecove?style=flat-square&color=7aa2f7&labelColor=1a1b26)](https://github.com/gabimaru644/codecove) | `JavaScript` `Python` |
 
 
 <img src="assets/divider.svg" width="100%" alt="" />
