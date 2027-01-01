@@ -39,7 +39,7 @@
     <text x="0" y="10" text-anchor="middle" class="curr-num">7</text>
   </g>
   <text x="247.5" y="146" text-anchor="middle" class="curr-label">Current Streak</text>
-  <text x="247.5" y="168" text-anchor="middle" class="dates">Dec 25 - Dec 31</text>
+  <text x="247.5" y="168" text-anchor="middle" class="dates">Dec 25, 2026 - Dec 31, 2026</text>
 
   <text x="412.5" y="84" text-anchor="middle" class="num">48</text>
   <text x="412.5" y="116" text-anchor="middle" class="label">Longest Streak</text>
